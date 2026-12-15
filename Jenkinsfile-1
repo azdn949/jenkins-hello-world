@@ -1,11 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        // Install the Maven version configured as "M3"
-        maven "M3"
-    }
-
     parameters {
         string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Git branch name')
         string(name: 'PORT', defaultValue: '8080', description: 'Application port')
