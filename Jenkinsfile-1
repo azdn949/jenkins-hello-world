@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    tools {
+        // Install the Maven version configured as "M398"
+        maven "M3"
+    }
+
+    stages {
+        stage('Echo Version') {
+            steps {
+                echo "Version"
+            }
+        }
+
+        stage('Build') {
+            steps {
+               echo "Build"
+            }
+        }
+
+        stage('Unit Test') {
+            steps {
+              echo "Test"
+            }
+        }
+    }
+}
