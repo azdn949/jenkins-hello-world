@@ -21,19 +21,15 @@ pipeline {
                 
                 // Build without running tests
                 sh 'mvn clean package -DskipTests=true'
+                archiveArtifacts 'target/hello-demo-*.jar'
             }
         }
 
         stage('Unit Test') {
             steps {
-                script {
-                    for (int i = 0; i < 60; i++) {
-                      echo "${i + 1}"
-                      sleep 1
-                    }
-                }
                 // Execute JUnit tests
                 sh 'mvn test'
+                junit testResults: 'target/surefire-reports/TEST-*.xml', keepProperties: true, keepTestNames: true
             }
         }
     }
