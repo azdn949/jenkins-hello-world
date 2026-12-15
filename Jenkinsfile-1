@@ -1,4 +1,4 @@
-pipeline {
+Ppipeline {
     agent any
 
     tools {
@@ -10,6 +10,9 @@ pipeline {
         stage('Echo Version') {
             steps {
                 echo "Version"
+                echo "Paramerter values are"
+                echo "BRANCH: ${params.BRANCH_NAME}"
+                echo "PORT: ${params.PORT}"
             }
         }
 
