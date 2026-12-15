@@ -2,16 +2,20 @@ pipeline {
     agent any
 
     tools {
-        // Install the Maven version configured as "M398"
+        // Install the Maven version configured as "M3"
         maven "M3"
+    }
+
+    parameters {
+        string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Git branch name')
+        string(name: 'PORT', defaultValue: '8080', description: 'Application port')
     }
 
     stages {
         stage('Echo Version') {
             steps {
                 echo "Version"
-                echo "Paramerter values are"
-                echo             
+                echo "Parameter values are"
                 sh "echo BRANCH: ${params.BRANCH_NAME}"
                 sh "echo PORT: ${params.PORT}"
             }
@@ -19,13 +23,13 @@ pipeline {
 
         stage('Build') {
             steps {
-               echo "Build"
+                echo "Build"
             }
         }
 
         stage('Unit Test') {
             steps {
-              echo "Test"
+                echo "Test"
             }
         }
     }
