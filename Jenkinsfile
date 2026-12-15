@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         // Install the Maven version configured as "M398"
-        maven "M3103"
+        maven "M3"
     }
 
     stages {
