@@ -26,9 +26,11 @@ pipeline {
 
         stage('Unit Test') {
             steps {
-                for (int i = 0; i < 60; i++) {
-                  echo "${i + 1}"
-                  sleep 1
+                script {
+                    for (int i = 0; i < 60; i++) {
+                      echo "${i + 1}"
+                      sleep 1
+                    }
                 }
                 // Execute JUnit tests
                 sh 'mvn test'
